@@ -1,0 +1,79 @@
+@import "./fonts.css";
+@import "tailwindcss";
+body{font-family:"Be Vietnam Pro",Arial,sans-serif;background:#a80713}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+main{height:100dvh;min-height:460px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 47%,#ff8129 0,#ed2918 34%,#ca0814 64%,#960013 100%);--yellow:#ffd166}
+.sound{top:calc(10px + env(safe-area-inset-top));right:12px;width:44px;height:44px;background:#82001240;border:1px solid #fff4}
+.stage{height:min(100%,950px);width:min(100%,540px);padding:clamp(42px,7dvh,78px) 0 clamp(16px,4dvh,48px)}
+header{position:relative;z-index:2;animation:enter .65s both}
+.eyebrow{font-weight:700;font-size:clamp(12px,3.5vw,16px);letter-spacing:.13em;color:#ffe398;gap:12px}
+.eyebrow:before,.eyebrow:after,.divider:before,.divider:after{content:"";width:clamp(26px,9vw,60px);height:1px;background:linear-gradient(90deg,transparent,#ffcf63)}
+.eyebrow:after,.divider:after{transform:scaleX(-1)}
+h1{width:min(92vw,470px);margin:clamp(8px,1.8dvh,18px) auto 0;text-wrap:balance;font-size:clamp(17px,5.28vw,27px);line-height:1.42;font-weight:700;letter-spacing:-.024em;color:#fff8e7;text-shadow:0 2px 4px #82000a69}
+.divider{margin-top:1.2dvh;color:var(--yellow);gap:10px;font-size:18px}
+.divider:before,.divider:after{width:76px}
+.play{flex:1}
+.present{width:min(90vw,42dvh,414px);aspect-ratio:1;animation:enter .7s .15s both}
+.present>*{position:absolute;inset:0;pointer-events:none}
+.drum{width:117%;inset:-8.5%;color:#ffdf78;opacity:.23;animation:spin 100s linear infinite}
+.rays{inset:-32%;background:repeating-conic-gradient(#ffef9222 0deg,transparent 10deg,transparent 18deg);mask-image:radial-gradient(#000 15%,transparent 70%);animation:spin 45s linear infinite}
+.glow,.flash{background:radial-gradient(closest-side,#ffffaf,#ffba07a8 58%,transparent);inset:-10%;animation:pulse 2s ease-in-out infinite alternate}
+.flash{opacity:0;animation:none}
+.present:before{content:"";position:absolute;bottom:2%;left:15%;width:70%;height:8%;background:radial-gradient(closest-side,#77000999,transparent)}
+.float{animation:float 3s ease-in-out infinite}
+.box{overflow:visible;filter:drop-shadow(1px 10px 7px #8e130444);animation:wiggle 4.6s infinite;transform-origin:50% 80%}
+.bow,.lid,.base{transform-origin:center;transform-box:fill-box}
+.bow{animation:sway 2s infinite alternate}
+.present i,.dust{position:absolute;inset:auto;aspect-ratio:1;animation:twinkle 2.1s ease-in-out infinite alternate}
+.star{background:linear-gradient(140deg,#fffacd 32%,#ffef68 45%,#ff9c00 70%);clip-path:polygon(50% 0,65% 33%,100% 38%,74% 62%,81% 100%,50% 81%,18% 100%,25% 62%,0 38%,35% 33%)}
+.spark{background:#fffdd2;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%)}
+.dust{background:#ffdd81;border-radius:50%;box-shadow:0 0 7px #ffcd58;animation:drift 7s linear infinite}
+.cloud{position:absolute;width:min(45vw,340px);color:#ffcf6c44;bottom:-3%}
+.c1{right:0;transform:scaleX(-1);bottom:1%}
+.actions{position:relative;font-weight:600;font-size:clamp(16px,4.9vw,22px);animation:enter .6s .4s both}
+.cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:11px;margin:clamp(14px,2.8dvh,30px) auto clamp(15px,2.4dvh,23px);width:min(76vw,316px);height:clamp(54px,7.6dvh,70px);border-radius:100px;background:linear-gradient(#fff4aa,#ffd24e 52%,#ffb421);border:2px solid #ffef9a;box-shadow:0 5px #da7000,0 11px 20px #78000066,inset 0 2px 2px white;color:#9d1010;font-size:clamp(18px,5vw,22px);font-weight:700;letter-spacing:.02em}
+.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#fff9,transparent 60%);animation:shine 3.4s infinite}
+.cta:active{transform:translateY(3px)}
+small{font-size:clamp(12px,3.55vw,15px);color:#ffe5bb;font-weight:400}
+[data-phase=shake] .actions,[data-phase=burst] .actions{animation:hide .3s forwards}
+[data-phase=shake] .float,[data-phase=burst] .float{animation:zoom .8s forwards}
+[data-phase=shake] .box{animation:tremble .8s forwards}
+[data-phase=shake] .glow{animation:zoom .8s forwards;filter:brightness(1.6)}
+[data-phase=burst] .float{animation:none;transform:scale(1.12)}
+[data-phase=burst] .lid{animation:fly .68s ease-out forwards}
+[data-phase=burst] .bow{animation:detach .6s forwards}
+[data-phase=burst] .base{animation:drop .68s forwards}
+[data-phase=burst] .flash{animation:flash .7s forwards}
+h2{font:800 min(16vw,82px)/1.2 "Baloo 2","Be Vietnam Pro",sans-serif;color:var(--yellow);text-shadow:0 4px #ad3200,0 8px 14px #72001966;letter-spacing:-.045em}
+.win{animation:enter .33s both;max-width:9em}
+[data-phase=scratch] .stage{animation:wiggle .25s;filter:grayscale(.85)}
+[data-phase=scratch] *:not(.stage){animation-play-state:paused}
+.result p{font-size:clamp(23px,7vw,38px);font-weight:700;margin-bottom:10px}
+.laugh{font-size:min(35vw,18dvh,165px);animation:sway .42s infinite alternate}
+.mini{position:absolute;font-size:clamp(24px,7vw,40px);animation:float 1.5s infinite}
+.m0,.m1{top:4%;left:8%}.m1,.m3{left:auto;right:7%;animation-delay:-.8s}
+.m2,.m3{bottom:35%}.m2{left:5%}
+.result .cta{animation:enter .4s .3s both}
+@keyframes enter{from{opacity:0;transform:translateY(16px) scale(.93)}}
+@keyframes float{50%{transform:translateY(-11px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{to{opacity:.65;transform:scale(1.13)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes wiggle{0%,16%,100%{transform:none}4%,12%{transform:rotate(3deg)}8%{transform:rotate(-3deg)}}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+@keyframes twinkle{from{transform:scale(.65) rotate(-20deg);opacity:.55}to{transform:rotate(16deg)}}
+@keyframes drift{from{transform:translateY(40px);opacity:0}50%{opacity:.8}to{transform:translate(16px,-55px);opacity:0}}
+@keyframes hide{to{opacity:0;transform:translateY(20px)}}
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes tremble{18%,45%,65%,80%,92%{transform:rotate(6deg)}32%,56%,73%,86%,97%{transform:rotate(-6deg)}}
+@keyframes fly{to{transform:translate(45%,-220%) rotate(48deg);opacity:0}}
+@keyframes detach{to{transform:translate(-90%,-80%) rotate(-65deg)}}
+@keyframes drop{to{transform:translateY(80%) scale(.65);opacity:0}}
+@keyframes flash{25%{opacity:1;transform:scale(1.8)}100%{opacity:0;transform:scale(3)}}
+@media(max-height:700px){.stage{padding:40px 0 10px}.divider{display:none}h1{font-size:min(5vw,3dvh);margin-top:6px}.present{width:min(80vw,39dvh)}.cta{height:48px;margin:9px auto 12px}.mini{display:none}h2{font-size:min(16vw,10dvh)}.sound{top:3px;right:4px}}
+h1{font-size:min(5.05vw,25px,3.1dvh)}
+.present{width:min(88vw,41dvh,414px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .44))}
+@media(max-height:700px){.present{width:min(80vw,39dvh)}}
+@media(max-height:530px){.stage{padding-top:16px}.present{width:34dvh}.actions p{font-size:14px}.sound{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.dust,.rays,.drum,.bow,.float,.box,.present i,.laugh,.mini,.glow,.cta:before{animation:none!important}}
